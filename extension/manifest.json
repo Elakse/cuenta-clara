@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Cuenta clara · CCMA",
+  "description": "Una vista clara de tu cuenta y asistencia para revisar reafectaciones en ARCA.",
+  "version": "0.3.0",
+  "minimum_chrome_version": "120",
+  "permissions": ["storage"],
+  "background": { "service_worker": "src/background.js", "type": "module" },
+  "action": { "default_title": "Abrir Cuenta clara" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://servicios2.afip.gob.ar/tramites_con_clave_fiscal/ccam/*"
+      ],
+      "js": ["src/bootstrap.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/main.js",
+        "src/adapter.js",
+        "src/domain.js",
+        "src/planner.js",
+        "src/view.js",
+        "src/dock.js",
+        "src/theme.css"
+      ],
+      "matches": ["https://servicios2.afip.gob.ar/*"]
+    }
+  ]
+}
